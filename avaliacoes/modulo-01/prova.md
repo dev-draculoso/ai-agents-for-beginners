@@ -58,12 +58,6 @@ Justifique cada resposta em 1–2 frases. Sem justificativa, vale metade.
 2. O que muda entre `await agent.run(...)` e `agent.run(..., stream=True)` do ponto de vista do usuário?
 3. As instruções do agente dizem para "usar a ferramenta get_destinations". O modelo é **obrigado** a chamá-la? Explique.
 
-**C2. Desafio com testes (20 pts).** Implemente as funções em [`desafio.py`](./desafio.py) e rode:
+**C2. O ciclo explicado (20 pts).** Sem escrever código, explique passo a passo o que acontece quando o usuário pergunta "quero uma praia quente" ao TravelAgent do notebook: quem faz o quê (usuário, seu código, modelo, ferramenta), em que ordem, e o que o modelo sabe sobre a ferramenta. Depois, imagine que a ferramenta fosse `reservar_hotel(nome)`: o que você mudaria no `approval_mode` e por quê?
 
-```bash
-python -m pytest avaliacoes/modulo-01 -v
-```
-
-Não altere `test_desafio.py`. Os testes não precisam de Azure. Na correção, além dos testes, avalio se seu código reflete os conceitos (sensor só lê, atuador muda o ambiente, utilidade compara opções).
-
-**C3. Extra (opcional, sem pontos, mas conta na leitura de domínio).** No exercício `estudo/modulo01_agente_viagem.py` (ou no notebook, se tiver Azure), adicione uma segunda ferramenta `get_weather(city: str) -> str` (pode retornar dados fixos) e faça o agente recomendar um destino considerando o clima. Cole a pergunta, a resposta do agente e explique se ele chamou as duas ferramentas.
+**Desafio de código (opcional, sem pontos).** Para quem quiser praticar: implemente [`desafio.py`](./desafio.py) e rode `python -m pytest avaliacoes/modulo-01 -v`.

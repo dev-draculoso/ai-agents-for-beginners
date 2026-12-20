@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parte 1: introdução a agentes</title>
-<meta name="claude:search" content="Página de estudo da parte 1 do curso AI Agents for Beginners: o que é um agente de IA, ambiente, sensores e atuadores, tipos de agente e quando usar um agente. Traz a leitura traduzida, diagramas de fluxo, checkpoints interativos, caixas de resposta e um exercício de código com lacunas. Visual branco, com vidro translúcido e luz pastel.">
+<meta name="claude:search" content="Página de estudo da parte 1 do curso AI Agents for Beginners: o que é um agente de IA, ambiente, sensores e atuadores, tipos de agente e quando usar um agente. Traz a leitura traduzida, diagramas de fluxo, checkpoints interativos, caixas de resposta e previsões sobre o código do agente. Visual branco, com vidro translúcido e luz pastel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -423,21 +423,32 @@ textarea{width:100%;font:16px/1.5 var(--fs);color:var(--ink);background:var(--s1
       </div>
       <p class="muted" style="margin-top:12px">Só o cliente muda: ele aponta para outro endereço. A ferramenta, o <code>as_agent</code> e o <code>run</code> são iguais nos dois casos.</p>
 
-      <h3 style="margin-top:24px">O exercício</h3>
-      <p>Abra <code>estudo\modulo01_agente_viagem.py</code> no VS Code. Ele tem cinco lacunas marcadas com <code>TODO</code>: o decorador da ferramenta, a docstring, a lista de destinos, a criação do agente e a chamada em streaming. Use o notebook <code>01-intro-to-ai-agents\code_samples\01-python-agent-framework.ipynb</code> como referência, mas escreva você mesmo. Quando terminar, rode:</p>
-      <div class="cmd"><pre>python estudo\modulo01_agente_viagem.py --cpu</pre><button class="sm cpy" data-t="python estudo\modulo01_agente_viagem.py --cpu">Copiar</button></div>
-      <p class="muted">Se travar num TODO, me pergunte qual é a dúvida antes de procurar a resposta pronta.</p>
+      <h3 style="margin-top:24px">Você não precisa escrever código</h3>
+      <p class="muted">O foco aqui é entender o que o código faz, não escrevê-lo. Leia o trecho abaixo, a versão completa do agente da lição, e use-o para responder às previsões.</p>
+      <pre>@tool(approval_mode="never_require")
+def get_destinations() -> list[str]:
+    """Get a list of popular vacation destinations."""
+    return ["Barcelona", "Paris", "Tokyo", "Rio de Janeiro", "Bali"]
+
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a helpful travel agent. Use the get_destinations "
+                 "tool to see available destinations.",
+    tools=[get_destinations],
+)
+
+response = await agent.run("I'm looking for a warm beach destination.")</pre>
     </div>
 
     <div class="glass cp">
-      <h3>Preveja antes de rodar</h3>
-      <p class="muted">Com o exercício funcionando, faça os três experimentos abaixo. Para cada um, escreva a previsão <b>antes</b> de rodar e o que aconteceu <b>depois</b>.</p>
+      <h3>Preveja o comportamento</h3>
+      <p class="muted">Para cada mudança abaixo, escreva o que você acha que acontece e <b>por quê</b>. Eu corrijo com o que o agente faz de verdade.</p>
       <ol class="prose">
         <li>Pergunte "quero uma praia quente". A ferramenta vai ser chamada? Que destinos ele vai sugerir?</li>
         <li>Apague a docstring de <code>get_destinations</code> e pergunte de novo. O que muda?</li>
         <li>Tire <code>tools=[get_destinations]</code> do agente e pergunte "quais destinos vocês têm?". O que ele responde?</li>
       </ol>
-      <label for="r6" class="muted">Previsões e resultados</label>
+      <label for="r6" class="muted">Suas previsões</label>
       <textarea id="r6" rows="8"></textarea>
     </div>
   </section>
@@ -448,14 +459,13 @@ textarea{width:100%;font:16px/1.5 var(--fs);color:var(--ink);background:var(--s1
       <div>
         <h2 id="scoreTitle">Complete os checkpoints e as respostas</h2>
         <div class="bar"><b id="scoreBar"></b></div>
-        <p class="muted">Os checkpoints verificam o básico. Suas respostas escritas e o exercício eu corrijo. Clique abaixo, cole aqui no chat comigo e eu te dou a correção sincera.</p>
+        <p class="muted">Os checkpoints verificam o básico. Suas respostas escritas eu corrijo. Clique abaixo, cole aqui no chat comigo e eu te dou a correção sincera.</p>
         <div class="seg"><button class="pri" id="copyAll">Copiar minhas respostas</button><span class="pill" id="copyMsg" hidden>copiado</span></div>
       </div>
     </div>
     <div class="glass cp">
       <h3>Depois da correção: a prova da parte 1</h3>
-      <p>Quando suas respostas estiverem boas, faça a prova em <code>avaliacoes\modulo-01\prova.md</code>, sem consultar o material nas partes A e B. Ela tem um desafio com testes automáticos:</p>
-      <div class="cmd"><pre>python -m pytest avaliacoes\modulo-01 -v</pre><button class="sm cpy" data-t="python -m pytest avaliacoes\modulo-01 -v">Copiar</button></div>
+      <p>Quando suas respostas estiverem boas, faça a prova em <code>avaliacoes\modulo-01\prova.md</code>, sem consultar o material nas partes A e B. O desafio de código dela é opcional.</p>
     </div>
   </section>
 </main>
@@ -513,7 +523,7 @@ const w5=sel('cp5rows',[['Ver o que o agente fez em cada etapa para achar um err
 $('cp5go').addEventListener('click',()=>{const n=w5().length;fb($('cp5fb'),!n,!n?' Isso: a plataforma hospeda e oferece os modelos; o framework dá estrutura, observação e coordenação; o padrão é a estratégia.':` ${n} resposta(s) a revisar. Releia os três cartões acima.`);mark(5,!n)});
 
 ['r1','r3','r4','r6'].forEach(id=>{const t=$(id);t.value=ans[id]||'';t.addEventListener('input',()=>{ans[id]=t.value;save()})});
-const labels={r1:'Tarefa 1: agente do meu dia a dia',r3:'Tarefa 3: objetivo vs utilidade',r4:'Tarefa 4: onde um agente seria exagero',r6:'Tarefa 6: previsões e resultados'};
+const labels={r1:'Tarefa 1: agente do meu dia a dia',r3:'Tarefa 3: objetivo vs utilidade',r4:'Tarefa 4: onde um agente seria exagero',r6:'Tarefa 6: previsões'};
 $('copyAll').addEventListener('click',()=>{const n=Object.keys(done).length;const txt='Respostas da Parte 1 (checkpoints: '+n+'/5)\n\n'+Object.entries(labels).map(([k,l])=>'## '+l+'\n'+(($(k).value||'').trim()||'(sem resposta)')).join('\n\n');navigator.clipboard?.writeText(txt).then(()=>{$('copyMsg').hidden=false},()=>{$('copyMsg').textContent='selecione e copie manualmente';$('copyMsg').hidden=false}).catch(()=>{})});
 document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)return;navigator.clipboard?.writeText(b.dataset.t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione o texto'}).catch(()=>{})});
 
