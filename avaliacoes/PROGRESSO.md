@@ -3,7 +3,7 @@
 | Módulo | Tema | Data | A (30) | B (40) | C (30) | Total | Situação |
 |--------|------|------|--------|--------|--------|-------|----------|
 | 00 | Configuração do curso | 20/12/2026 | — | — | — | — | setup concluído, sem prova |
-| 01 | Introdução a agentes de IA | 20/12/2026 | 21,5 | 28 | 17 | 66,5 | revisar e fazer recuperação |
+| 01 | Introdução a agentes de IA | 20/12/2026 | 21,5 | 28 | 17 | 66,5 | recuperação: 61; refazer R2 |
 | 02 | Frameworks agênticos | | | | | | prova ainda não criada |
 | 03 | Padrões de design agêntico | | | | | | prova ainda não criada |
 | 04 | Uso de ferramentas | | | | | | prova ainda não criada |
@@ -26,3 +26,5 @@
 
 - Detalhes de código vistos só por leitura: docstring, `stream=True`, modelo não é obrigado a chamar ferramenta (módulo 01)
 - Justificar com os critérios da lição, não só dar a conclusão (módulo 01, B1)
+- Os dois fatores que definem as ferramentas de um agente: errou na prova e na recuperação (módulo 01)
+- Aplicar o método das 3 perguntas em vez de só intuir (módulo 01)
