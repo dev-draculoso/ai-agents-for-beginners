@@ -3,7 +3,7 @@
 | Módulo | Tema | Data | A (30) | B (40) | C (30) | Total | Situação |
 |--------|------|------|--------|--------|--------|-------|----------|
 | 00 | Configuração do curso | 20/12/2026 | — | — | — | — | setup concluído, sem prova |
-| 01 | Introdução a agentes de IA | 20/12/2026 | 21,5 | 28 | 17 | 66,5 | recuperação: 61; refazer R2 |
+| 01 | Introdução a agentes de IA | 20/12/2026 | 21,5 | 28 | 17 | 66,5 | recuperação: 77; concluído |
 | 02 | Frameworks agênticos | | | | | | prova ainda não criada |
 | 03 | Padrões de design agêntico | | | | | | prova ainda não criada |
 | 04 | Uso de ferramentas | | | | | | prova ainda não criada |

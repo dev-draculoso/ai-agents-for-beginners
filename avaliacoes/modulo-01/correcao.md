@@ -54,12 +54,12 @@
 
 # Recuperação (20/12/2026)
 
-**Nota: 61 / 100**
+**Nota: 77 / 100** (61 antes de refazer a R2)
 
 | Questão | Nota | Comentário |
 |---------|------|-----------|
 | R1 | 16/20 | Baseado em modelo, certo, e "guarda histórico" é a diferença. Mas o reflexo simples não tem "janela pequena": ele **não guarda estado nenhum**, só aplica a regra. |
-| R2 | 0/20 | Sem resposta pela segunda vez (mesmo tema da A6). Os fatores são o **ambiente** e a **escolha do desenvolvedor**. |
+| R2 | 16/20 | Em branco na primeira vez; refeita depois da explicação: ambiente (o sistema de RH) e o que o desenvolvedor libera (ver salários sim, desligar colaborador não). Certa, com ajuda. |
 | R3 | 12/20 | As conclusões estão certas. Na (a), o motivo está errado: tradução **não** é dicionário com if/else, porque o sentido depende do contexto. Ela não pede agente por ser **uma chamada só** ao modelo, sem ferramentas. O método das 3 perguntas não foi aplicado. |
 | R4 | 15/20 | Nome e docstring genéricos, certo; sem garantia, confirmar nos logs, certo. Faltaram a proposta concreta de nome e docstring e o parâmetro `x`, que também é genérico. |
 | R5 | 18/20 | Multiagente e hierárquico, certos, e a diferença está bem explicada. No caso (a), os robôs **competem**, não se retroalimentam. |
