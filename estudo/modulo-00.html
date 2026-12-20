@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 00: configuração do curso</title>
+<meta name="claude:search" content="Página de estudo do Módulo 00 do curso AI Agents for Beginners: configuração do ambiente com Python, Microsoft Foundry, arquivo .env e az login. Traz diagramas de fluxo sobre onde cada parte roda e como funciona a autenticação, além de checkpoints interativos para validar o aprendizado. Visual branco, com vidro translúcido e luz pastel, no estilo de um aplicativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;
+--s1:#ffffff;--s2:#f8f7f4;--ink:#2b2420;--muted:#6b625b;--line:#ebe7e0;--brand:#a3623a;--accent:#4e5e3c;
+--argila:#d4ae94;--salvia:#b9c6a8;--palha:#e9d9b4;--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.85);
+--sh:0 12px 32px rgba(43,36,32,.08),inset 0 1px 0 rgba(255,255,255,.9);
+--r-sm:8px;--r-md:12px;--r-lg:20px;
+--fd:Fraunces,Georgia,serif;--fs:"IBM Plex Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=dark]{color-scheme:dark;
+--s1:#1d1916;--s2:#2b2420;--ink:#f5f1ea;--muted:#b3aaa1;--line:#3a322c;--brand:#d49a72;--accent:#a9bb93;
+--glass:rgba(43,36,32,.55);--gb:rgba(255,255,255,.12);--sh:0 12px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--s1:#1d1916;--s2:#2b2420;--ink:#f5f1ea;--muted:#b3aaa1;--line:#3a322c;--brand:#d49a72;--accent:#a9bb93;
+--glass:rgba(43,36,32,.55);--gb:rgba(255,255,255,.12);--sh:0 12px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--s2);color:var(--ink);font:16px/1.6 var(--fs);overflow-x:clip;position:relative}
+.lights{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.lights i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.glass{background:var(--glass);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);border:1px solid var(--gb);box-shadow:var(--sh);border-radius:var(--r-lg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:500 20px/1 var(--fd);color:var(--ink);text-decoration:none}
+.logo i{font-style:italic}
+.ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.nt{fill:var(--brand)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--fm);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--salvia) 55%,transparent);border-color:transparent}
+.pill.wait{background:color-mix(in srgb,var(--palha) 60%,transparent);border-color:transparent}
+.pill.rev{background:color-mix(in srgb,var(--argila) 55%,transparent);border-color:transparent}
+h1{font:500 clamp(34px,5vw,52px)/1.05 var(--fd);letter-spacing:-.02em;margin:8px 0 14px}
+h1 i{font-style:italic}
+h2{font:600 clamp(22px,2.6vw,28px)/1.2 var(--fs);margin:0 0 10px}
+h3{font:600 18px/1.3 var(--fs);margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--muted);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;align-items:center;padding:24px 0 40px}
+.hero .fig{padding:20px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 24px}
+.nav a{flex:none;font:500 14px/1 var(--fs);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--gb)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--brand)}
+section{padding:28px 0}
+.card{padding:clamp(18px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--fs);font-size:13px;fill:var(--ink)}
+svg .mono{font-family:var(--fm);font-size:11px;fill:var(--muted)}
+.chip{fill:var(--s1);stroke:var(--line)}
+.flow{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.node{fill:var(--salvia)}
+.box{fill:var(--glass);stroke:var(--line);stroke-width:1.5}
+.dim{opacity:.22;transition:opacity .25s}
+.on{opacity:1}
+.ar{fill:var(--accent)}
+.piece{padding:20px;display:flex;flex-direction:column;gap:8px}
+.piece .k{font:500 12px/1 var(--fm);color:var(--muted)}
+.muted{color:var(--muted)}
+pre{margin:0;overflow-x:auto;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font:13px/1.5 var(--fm)}
+code{font-family:var(--fm);font-size:.92em;overflow-wrap:anywhere}
+.cmd{display:flex;gap:8px;align-items:stretch}
+.cmd pre{flex:1}
+button{font:500 15px/1 var(--fs);color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--s1);border-color:var(--ink)}
+button.sm{min-height:44px;padding:8px 12px;font-size:14px}
+button[aria-pressed=true]{background:var(--ink);color:var(--s1);border-color:var(--ink)}
+.cp{padding:clamp(18px,3vw,28px);margin-top:20px}
+.cp-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.fb{margin-top:14px;font-size:15px}
+.fb:empty{display:none}
+.fb .pill{margin-right:8px}
+select{font:16px var(--fs);color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;min-height:44px;max-width:100%}
+.order{display:flex;flex-wrap:wrap;gap:8px}
+.seq{display:flex;flex-direction:column;gap:6px;margin:12px 0;padding:0;list-style:none;counter-reset:n}
+.seq li{counter-increment:n;display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-sm)}
+.seq li::before{content:counter(n);font:500 13px/1 var(--fm);color:var(--brand)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stepcap{min-height:3.2em;margin-top:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.metric{font:500 clamp(36px,5vw,52px)/1 var(--fm);color:var(--brand)}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar b{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+.tree{display:grid;gap:10px}
+.tree div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md)}
+.tree b{font-weight:600}
+@media (max-width:820px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.tree div{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true">
+  <i style="width:560px;height:560px;background:var(--argila);left:-180px;top:-120px"></i>
+  <i style="width:480px;height:480px;background:var(--salvia);right:-140px;top:280px"></i>
+  <i style="width:420px;height:420px;background:var(--palha);left:30%;bottom:-200px"></i>
+</div>
+
+<header class="wrap">
+  <div class="top">
+    <span class="logo"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g class="ln" stroke-width="3.5"><path d="M16 14H20C30 14 32 32 44 32"/><path d="M8 23H20C30 23 32 32 44 32"/><path d="M12 32H44"/><path d="M4 41H20C30 41 32 32 44 32"/><path d="M20 50C30 50 32 32 44 32"/></g><circle class="nt" cx="52" cy="32" r="6.5"/></svg>Orquestra <i>Flow</i></span>
+    <span class="pill wait" id="topScore">0 de 4 checkpoints</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="pill">AI Agents for Beginners · módulo 00</span>
+      <h1>Configuração do curso: cinco peças, <i>um fluxo</i></h1>
+      <p class="lead">Antes do primeiro agente, você monta a partitura: Python, pacotes, projeto na Foundry, <code>.env</code> e sua identidade. Quando as cinco entram no tempo certo, o kernel toca e o agente responde.</p>
+      <p class="muted">Leitura de apoio: <code>00-course-setup/README.md</code>. Tempo estimado: 40 min de estudo e 30 min de setup.</p>
+    </div>
+    <figure class="glass fig">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Cinco peças do setup convergem no kernel Jupyter, que produz a primeira resposta do agente">
+        <g>
+          <rect class="chip" x="10" y="14" width="200" height="40" rx="10"/><text x="26" y="39">Python 3.12 + venv</text>
+          <rect class="chip" x="10" y="70" width="200" height="40" rx="10"/><text x="26" y="95">requirements.txt</text>
+          <rect class="chip" x="10" y="126" width="200" height="40" rx="10"/><text x="26" y="151">Projeto Foundry + modelo</text>
+          <rect class="chip" x="10" y="182" width="200" height="40" rx="10"/><text x="26" y="207">.env (endpoint + modelo)</text>
+          <rect class="chip" x="10" y="238" width="200" height="40" rx="10"/><text x="26" y="263">az login (identidade)</text>
+        </g>
+        <g class="flow">
+          <path d="M212 34C330 34 330 146 440 146"/><path d="M212 90C320 90 330 146 440 146"/><path d="M212 146H440"/><path d="M212 202C320 202 330 146 440 146"/><path d="M212 258C330 258 330 146 440 146"/>
+          <path d="M600 146H676"/>
+        </g>
+        <rect class="node" x="440" y="114" width="160" height="64" rx="16"/>
+        <text x="520" y="142" text-anchor="middle" style="font-weight:600">Kernel Jupyter</text>
+        <text x="520" y="162" text-anchor="middle" class="mono">agente + ferramentas</text>
+        <circle class="nt" cx="694" cy="146" r="16"/>
+        <text x="694" y="196" text-anchor="middle">1ª resposta</text>
+        <text x="694" y="214" text-anchor="middle" class="mono">do agente</text>
+      </svg>
+      <figcaption>Cada peça entra num tempo diferente; se uma falta, o kernel não chega à primeira resposta.</figcaption>
+    </figure>
+  </div>
+
+  <nav class="nav" aria-label="Seções">
+    <a href="#onde">Onde cada coisa roda</a><a href="#pecas">As cinco peças</a><a href="#auth">Autenticação</a><a href="#diag">Diagnóstico</a><a href="#sem-azure">Sem Azure</a><a href="#verificar">Verificação</a><a href="#resultado">Resultado</a>
+  </nav>
+
+  <section id="onde">
+    <div class="glass card">
+      <h2>O modelo pensa na nuvem; o agente e as ferramentas rodam com você</h2>
+      <p class="lead">Esta é a ideia que mais evita confusão no curso inteiro. Clique nos passos para ver o ciclo de uma pergunta.</p>
+      <figure>
+        <svg viewBox="0 0 760 300" role="img" aria-label="Ciclo entre sua máquina e a Microsoft Foundry: pergunta, pedido de ferramenta, resultado da ferramenta e resposta final">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs>
+          <rect class="box" x="10" y="10" width="260" height="280" rx="20"/>
+          <text x="30" y="40" style="font-weight:600">Sua máquina ou Codespace</text>
+          <rect class="chip" x="30" y="60" width="220" height="38" rx="10"/><text x="44" y="84">Notebook: agente (as_agent)</text>
+          <rect class="chip" x="30" y="110" width="220" height="38" rx="10"/><text x="44" y="134">@tool get_destinations()</text>
+          <rect class="chip" x="30" y="160" width="220" height="38" rx="10"/><text x="44" y="184">.env: endpoint e modelo</text>
+          <rect class="chip" x="30" y="210" width="220" height="38" rx="10"/><text x="44" y="234">az login: quem é você</text>
+          <rect class="box" x="510" y="10" width="240" height="280" rx="20"/>
+          <text x="530" y="40" style="font-weight:600">Microsoft Foundry</text>
+          <rect class="node" x="530" y="80" width="200" height="56" rx="14"/><text x="630" y="105" text-anchor="middle" style="font-weight:600">Modelo implantado</text><text x="630" y="124" text-anchor="middle" class="mono">ex.: gpt-5-mini</text>
+          <rect class="chip" x="530" y="160" width="200" height="38" rx="10"/><text x="544" y="184">Responses API</text>
+          <rect class="chip" x="530" y="210" width="200" height="38" rx="10"/><text x="544" y="234">Controle de acesso</text>
+          <g id="st1" class="dim"><path class="flow" d="M276 90H504" marker-end="url(#ah)"/><text x="390" y="80" text-anchor="middle" class="mono">1 pergunta + ferramentas</text></g>
+          <g id="st2" class="dim"><path class="flow" d="M504 140H276" marker-end="url(#ah)"/><text x="390" y="130" text-anchor="middle" class="mono">2 "chame get_destinations"</text></g>
+          <g id="st3" class="dim"><path class="flow" d="M276 190H504" marker-end="url(#ah)"/><text x="390" y="180" text-anchor="middle" class="mono">3 resultado da ferramenta</text></g>
+          <g id="st4" class="dim"><path class="flow" d="M504 240H276" marker-end="url(#ah)"/><text x="390" y="230" text-anchor="middle" class="mono">4 resposta final</text></g>
+        </svg>
+        <figcaption>O modelo nunca executa sua função: ele pede, seu kernel executa e devolve o resultado.</figcaption>
+      </figure>
+      <div class="steps" id="stepBtns">
+        <button class="sm" data-s="1" aria-pressed="false">Passo 1</button><button class="sm" data-s="2" aria-pressed="false">Passo 2</button><button class="sm" data-s="3" aria-pressed="false">Passo 3</button><button class="sm" data-s="4" aria-pressed="false">Passo 4</button><button class="sm" data-s="0" aria-pressed="false">Ver tudo</button>
+      </div>
+      <p class="stepcap" id="stepCap">Escolha um passo.</p>
+      <p><b>Detalhe que cai em prova:</b> <code>provider.as_agent(...)</code> cria o agente na memória do seu notebook. Ele <b>não</b> publica um agente hospedado no portal; isso é outro passo, ensinado na lição 16.</p>
+    </div>
+
+    <div class="glass cp" id="cp1">
+      <div class="cp-h"><h3>Checkpoint 1: onde isto roda?</h3><span class="pill wait" id="cp1s">pendente</span></div>
+      <div id="cp1rows"></div>
+      <button class="pri" id="cp1go">Conferir</button>
+      <div class="fb" id="cp1fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="pecas">
+    <h2>As cinco peças e o que cada uma resolve</h2>
+    <p class="lead">Cada peça responde a uma pergunta diferente. Se você sabe qual pergunta ela responde, sabe onde procurar quando algo quebra.</p>
+    <div class="grid3" id="pieces"></div>
+
+    <div class="glass cp" id="cp2">
+      <div class="cp-h"><h3>Checkpoint 2: monte a sequência do ambiente Python</h3><span class="pill wait" id="cp2s">pendente</span></div>
+      <p class="muted">Clique nos passos na ordem em que precisam acontecer. Cada um depende do anterior.</p>
+      <div class="order" id="cp2pool"></div>
+      <ol class="seq" id="cp2seq"></ol>
+      <div class="seg"><button class="pri" id="cp2go">Conferir</button><button id="cp2reset">Recomeçar</button></div>
+      <div class="fb" id="cp2fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="auth">
+    <div class="glass card">
+      <h2>Autenticação tem dois portões: quem você é e o que você pode</h2>
+      <p class="lead">Os notebooks usam <code>AzureCliCredential</code>: a identidade é a da sessão <code>az login</code> <b>no ambiente onde o kernel roda</b>. Nenhuma API key do modelo vai no <code>.env</code>.</p>
+      <figure>
+        <svg viewBox="0 0 760 250" role="img" aria-label="Fluxo de autenticação: az login, portão 1 emite token, portão 2 verifica papel no projeto, chamada aceita; falhas em cada portão">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs>
+          <rect class="chip" x="10" y="40" width="130" height="44" rx="10"/><text x="75" y="67" text-anchor="middle">az login</text>
+          <path class="flow" d="M140 62H196" marker-end="url(#ah2)"/>
+          <rect class="node" x="200" y="26" width="200" height="72" rx="16"/><text x="300" y="54" text-anchor="middle" style="font-weight:600">Portão 1: Entra ID</text><text x="300" y="76" text-anchor="middle" class="mono">emite token = identidade</text>
+          <path class="flow" d="M400 62H456" marker-end="url(#ah2)"/>
+          <rect class="node" x="460" y="26" width="200" height="72" rx="16"/><text x="560" y="54" text-anchor="middle" style="font-weight:600">Portão 2: projeto</text><text x="560" y="76" text-anchor="middle" class="mono">papel Foundry User?</text>
+          <path class="flow" d="M660 62H708"/>
+          <circle class="nt" cx="726" cy="62" r="14"/><text x="726" y="108" text-anchor="middle">aceita</text>
+          <path class="flow" d="M300 98V156" stroke-dasharray="5 6" marker-end="url(#ah2)"/>
+          <rect class="chip" x="190" y="160" width="220" height="70" rx="12"/><text x="300" y="186" text-anchor="middle" style="font-weight:600">Sem token</text><text x="300" y="208" text-anchor="middle" class="mono">AADSTS, tenant errado</text>
+          <path class="flow" d="M560 98V156" stroke-dasharray="5 6" marker-end="url(#ah2)"/>
+          <rect class="chip" x="450" y="160" width="220" height="70" rx="12"/><text x="560" y="186" text-anchor="middle" style="font-weight:600">403 PermissionDenied</text><text x="560" y="208" text-anchor="middle" class="mono">identidade sem o papel</text>
+        </svg>
+        <figcaption>Conseguir token prova só o portão 1. A permissão no projeto é verificada depois, na primeira chamada do agente.</figcaption>
+      </figure>
+      <div class="grid2" style="margin-top:20px">
+        <div><h3>Regra 1: logue onde o kernel roda</h3><p class="muted">Terminal local, kernel remoto e Codespace podem ter sessões diferentes do <code>az</code>. A conta do VS Code pode não ser a do <code>az account show</code>; os notebooks usam a segunda.</p></div>
+        <div><h3>Regra 2: token não é permissão</h3><p class="muted">O token diz quem você é. O papel <b>Foundry User</b> no projeto diz o que você pode. Uma chamada direta ao Azure OpenAI que funciona não prova acesso ao Foundry Agent Service.</p></div>
+      </div>
+    </div>
+
+    <div class="glass cp" id="cp3">
+      <div class="cp-h"><h3>Checkpoint 3: qual portão falhou?</h3><span class="pill wait" id="cp3s">pendente</span></div>
+      <div id="cp3rows"></div>
+      <button class="pri" id="cp3go">Conferir</button>
+      <div class="fb" id="cp3fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="diag">
+    <h2>Diagnóstico: leia a mensagem antes de mexer em qualquer coisa</h2>
+    <p class="lead">A célula de preflight (<code>course_auth.py</code>) valida a configuração local e tenta obter um token. Ela não testa permissão no projeto: isso só aparece na primeira chamada do agente.</p>
+    <div class="tree glass card">
+      <div><b>Preflight falhou antes de falar com o Azure</b><span class="muted">Variável faltando no <code>.env</code> ou endpoint fora do formato <code>https://&lt;conta&gt;.services.ai.azure.com/api/projects/&lt;projeto&gt;</code>.</span></div>
+      <div><b>Preflight não conseguiu token</b><span class="muted">Falta <code>az login</code> no ambiente do kernel, assinatura errada ou <code>AZURE_TENANT_ID</code> que não bate com o tenant do projeto.</span></div>
+      <div><b>Preflight passou, chamada deu 401</b><span class="muted">O serviço não aceitou o token: confira tenant, endpoint e audiência do token.</span></div>
+      <div><b>Preflight passou, chamada deu 403</b><span class="muted">Sua identidade não tem <b>Foundry User</b> no projeto, ou a atribuição ainda não propagou (alguns minutos).</span></div>
+      <div><b>Mudou o .env e nada mudou</b><span class="muted">Reinicie o kernel e rode da primeira célula. Variáveis antigas do shell também podem estar sobrepondo o <code>.env</code>.</span></div>
+    </div>
+
+    <div class="glass cp" id="cp4">
+      <div class="cp-h"><h3>Checkpoint 4: mensagem de erro e correção</h3><span class="pill wait" id="cp4s">pendente</span></div>
+      <p class="muted">Estas são mensagens reais do <code>course_auth.py</code>. Escolha a correção certa para cada uma.</p>
+      <div id="cp4rows"></div>
+      <button class="pri" id="cp4go">Conferir</button>
+      <div class="fb" id="cp4fb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="sem-azure">
+    <div class="glass card">
+      <h2>Sem assinatura Azure, você ainda estuda o curso inteiro</h2>
+      <div class="grid3">
+        <div><h3>Foundry Local</h3><p class="muted">Roda um modelo na sua máquina com API compatível com OpenAI (Chat Completions). É o caminho da lição 17 e serve para praticar sem custo de nuvem.</p></div>
+        <div><h3>Provedores compatíveis</h3><p class="muted">O README cita MiniMax e Novita AI como alternativas compatíveis com OpenAI, com chave própria.</p></div>
+        <div><h3>Conceitos primeiro</h3><p class="muted">Os desafios das avaliações rodam sem Azure. Você valida o raciocínio agora e a integração quando tiver acesso.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verificar">
+    <div class="glass card">
+      <h2>Verificação do seu setup</h2>
+      <p class="muted">Marque à medida que fizer. Fica salvo neste navegador.</p>
+      <div class="check" id="checks"></div>
+    </div>
+  </section>
+
+  <section id="resultado">
+    <div class="glass card score">
+      <div class="metric" id="scoreNum">0/4</div>
+      <div>
+        <h2 id="scoreTitle">Complete os checkpoints para ver sua leitura</h2>
+        <div class="bar"><b id="scoreBar"></b></div>
+        <p class="muted" id="scoreText">Os checkpoints validam a compreensão básica. A prova do módulo, em <code>avaliacoes/modulo-00/prova.md</code>, cobra a aplicação sem consulta e é corrigida comigo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Material de estudo baseado em <code>00-course-setup/README.md</code> do curso AI Agents for Beginners (Microsoft). Próximo: módulo 01, introdução a agentes de IA.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let st={};
+try{st=JSON.parse(localStorage.getItem('of-m00')||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem('of-m00',JSON.stringify(st))}catch(e){}};
+const done=st.done||(st.done={});
+
+// Passos do ciclo
+const caps=['O ciclo completo: o modelo decide, seu kernel executa.','Seu notebook envia a pergunta do usuário e a descrição das ferramentas disponíveis (nome, parâmetros e docstring).','O modelo decide que precisa de dados e responde com um pedido: chamar get_destinations. Ele não executa nada.','Seu kernel roda a função Python e envia o resultado de volta para o modelo.','Com o resultado em mãos, o modelo escreve a resposta final para o usuário.'];
+const sb=[...document.querySelectorAll('#stepBtns button')];
+sb.forEach(b=>b.addEventListener('click',()=>{const s=+b.dataset.s;for(let i=1;i<5;i++)$('st'+i).classList.toggle('on',s===0||i===s);sb.forEach(x=>x.setAttribute('aria-pressed',x===b));$('stepCap').textContent=caps[s]}));
+
+const fb=(el,ok,msg)=>{el.innerHTML='';const p=document.createElement('span');p.className='pill '+(ok?'ok':'rev');p.textContent=ok?'correto':'revisar';el.append(p,document.createTextNode(msg))};
+const mark=(n,ok)=>{const s=$('cp'+n+'s');s.className='pill '+(ok?'ok':'rev');s.textContent=ok?'concluído':'revisar';if(ok)done[n]=1;save();score()};
+
+// Checkpoint 1
+const c1=[['Código do agente criado com as_agent()','m'],['Função decorada com @tool','m'],['Modelo gpt-5-mini','f'],['Arquivo .env','m'],['Responses API','f'],['Sessão do az login usada pelo notebook','m']];
+const a1={};
+$('cp1rows').innerHTML=c1.map((r,i)=>`<div class="row"><span>${r[0]}</span><div class="seg"><button class="sm" data-i="${i}" data-v="m" aria-pressed="false">Sua máquina</button><button class="sm" data-i="${i}" data-v="f" aria-pressed="false">Foundry</button></div></div>`).join('');
+$('cp1rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;a1[b.dataset.i]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('cp1go').addEventListener('click',()=>{const wrong=c1.filter((r,i)=>a1[i]!==r[1]).map(r=>r[0]);const ok=!wrong.length;fb($('cp1fb'),ok,ok?' Isso mesmo: só o modelo e a API ficam na nuvem. O resto é seu kernel.':` Reveja: ${wrong.join('; ')}. Pense: quem executa o código Python?`);mark(1,ok)});
+
+// Peças
+const pieces=[['Python 3.12+ e venv','Com que Python e em qual ambiente isolado?','python3 -m venv venv'],['requirements.txt','Quais bibliotecas o código importa?','pip install -r requirements.txt'],['Projeto Foundry + modelo','Onde o modelo roda?','Portal: Build → Models → implantar'],['.env','Qual projeto e qual modelo usar?','cp .env.example .env'],['az login','Quem é você?','az login --tenant "<tenant-id>"']];
+$('pieces').innerHTML=pieces.map(p=>`<div class="glass piece"><span class="k">responde: ${p[1]}</span><h3>${p[0]}</h3><div class="cmd"><pre>${p[2].replace(/</g,'&lt;')}</pre><button class="sm cpy" data-t="${p[2].replace(/"/g,'&quot;')}">Copiar</button></div></div>`).join('');
+$('pieces').addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)return;navigator.clipboard?.writeText(b.dataset.t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione o texto'}).catch(()=>{})});
+
+// Checkpoint 2
+const c2=['Criar a venv (python3 -m venv venv)','Ativar a venv','Instalar o requirements.txt','Selecionar a venv como kernel do notebook','Rodar o notebook a partir da 1ª célula'];
+const shuf=[3,0,4,2,1];let seq=[];
+const draw2=()=>{$('cp2pool').innerHTML=shuf.filter(i=>!seq.includes(i)).map(i=>`<button class="sm" data-i="${i}">${c2[i]}</button>`).join('');$('cp2seq').innerHTML=seq.map(i=>`<li>${c2[i]}</li>`).join('')};
+$('cp2pool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seq.push(+b.dataset.i);draw2()});
+$('cp2reset').addEventListener('click',()=>{seq=[];$('cp2fb').innerHTML='';draw2()});
+$('cp2go').addEventListener('click',()=>{if(seq.length<5){fb($('cp2fb'),false,' Coloque os cinco passos na sequência.');return}const ok=seq.every((v,i)=>v===i);fb($('cp2fb'),ok,ok?' Perfeito: instalar fora da venv ativa, ou rodar com outro kernel, faz os imports falharem.':' A ordem quebra uma dependência. Pergunte para cada passo: o que precisa existir antes dele?');mark(2,ok)});
+draw2();
+
+// Checkpoint 3
+const o3=['Antes dos portões (configuração local)','Portão 1 (identidade/token)','Portão 2 (permissão no projeto)'];
+const c3=[['Erro AADSTS ao tentar autenticar no tenant do projeto',1],['ValueError: falta AZURE_AI_MODEL_DEPLOYMENT_NAME',0],['Token obtido, mas a primeira chamada do agente retorna PermissionDenied',2],['Seu colega recebeu o papel há 30 segundos e ainda vê 403',2]];
+$('cp3rows').innerHTML=c3.map((r,i)=>`<div class="row"><label for="c3-${i}">${r[0]}</label><select id="c3-${i}"><option value="">Escolha…</option>${o3.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('');
+$('cp3go').addEventListener('click',()=>{const wrong=c3.filter((r,i)=>$('c3-'+i).value!==String(r[1])).length;const ok=!wrong;fb($('cp3fb'),ok,ok?' Exato. E no último caso, a correção é esperar a propagação, não pedir outro papel.':` ${wrong} resposta(s) a revisar. Lembre: 403 só existe depois que o token foi aceito.`);mark(3,ok)});
+
+// Checkpoint 4
+const o4=['Preencher a variável no .env (ou no ambiente do kernel)','Copiar o endpoint da página Overview do projeto','Conferir o tenant ID com o do Microsoft Entra do projeto','Fazer az login no ambiente do kernel e reiniciar o kernel'];
+const c4=[['Set AZURE_AI_PROJECT_ENDPOINT in the course .env or kernel environment.',0],['Copy the project endpoint from Foundry > your project > Overview.',1],['Check AZURE_TENANT_ID against the project\'s Microsoft Entra tenant ID.',2],['Could not get a Foundry token. In the kernel\'s environment, install the Azure CLI, run az login…',3]];
+$('cp4rows').innerHTML=c4.map((r,i)=>`<div class="row"><label for="c4-${i}"><code>${r[0]}</code></label><select id="c4-${i}"><option value="">Escolha…</option>${o4.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('');
+$('cp4go').addEventListener('click',()=>{const wrong=c4.filter((r,i)=>$('c4-'+i).value!==String(r[1])).length;const ok=!wrong;fb($('cp4fb'),ok,ok?' Muito bem: a própria mensagem já aponta a correção. Ler o erro inteiro economiza horas.':` ${wrong} resposta(s) a revisar. Releia a mensagem: ela diz onde olhar.`);mark(4,ok)});
+
+// Verificação
+const ck=['Python 3.12+ confirmado com python --version','venv criada, ativada e requirements.txt instalado','az account show mostra o tenant e a assinatura do projeto','Token da Foundry obtido (az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv)','.env com endpoint e nome da implantação conferidos no portal','Kernel reiniciado e 1ª célula do notebook da lição 01 rodou'];
+const cs=st.checks||(st.checks={});
+$('checks').innerHTML=ck.map((c,i)=>`<label><input type="checkbox" id="ck${i}" ${cs[i]?'checked':''}><span>${c.replace(/</g,'&lt;')}</span></label>`).join('');
+$('checks').addEventListener('change',e=>{const i=e.target.id.slice(2);cs[i]=e.target.checked;save()});
+
+// Placar
+function score(){const n=Object.keys(done).length;$('scoreNum').textContent=n+'/4';$('scoreBar').style.width=n*25+'%';const t=$('topScore');t.textContent=n+' de 4 checkpoints';t.className='pill '+(n===4?'ok':'wait');
+$('scoreTitle').textContent=n===4?'Base consolidada: hora da prova do módulo':n?'Em andamento: '+(4-n)+' checkpoint(s) faltando':'Complete os checkpoints para ver sua leitura'}
+for(const n in done){const s=$('cp'+n+'s');s.className='pill ok';s.textContent='concluído'}
+score();
+}
+</script>
+</body>
+</html>
