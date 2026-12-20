@@ -2,7 +2,7 @@
 
 | Módulo | Tema | Data | A (30) | B (40) | C (30) | Total | Situação |
 |--------|------|------|--------|--------|--------|-------|----------|
-| 00 | Configuração do curso | | | | | | pendente |
+| 00 | Configuração do curso | 20/12/2026 | — | — | — | — | setup concluído, sem prova |
 | 01 | Introdução a agentes de IA | | | | | | pendente |
 | 02 | Frameworks agênticos | | | | | | prova ainda não criada |
 | 03 | Padrões de design agêntico | | | | | | prova ainda não criada |

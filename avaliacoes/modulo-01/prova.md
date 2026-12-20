@@ -66,4 +66,4 @@ python -m pytest avaliacoes/modulo-01 -v
 
 Não altere `test_desafio.py`. Os testes não precisam de Azure. Na correção, além dos testes, avalio se seu código reflete os conceitos (sensor só lê, atuador muda o ambiente, utilidade compara opções).
 
-**C3. Extra (opcional, sem pontos, mas conta na leitura de domínio).** Se tem acesso à Foundry, adicione ao notebook uma segunda ferramenta `get_weather(city: str) -> str` (pode retornar dados fixos) e faça o agente recomendar um destino considerando o clima. Cole a pergunta, a resposta do agente e explique se ele chamou as duas ferramentas.
+**C3. Extra (opcional, sem pontos, mas conta na leitura de domínio).** No exercício `estudo/modulo01_agente_viagem.py` (ou no notebook, se tiver Azure), adicione uma segunda ferramenta `get_weather(city: str) -> str` (pode retornar dados fixos) e faça o agente recomendar um destino considerando o clima. Cole a pergunta, a resposta do agente e explique se ele chamou as duas ferramentas.

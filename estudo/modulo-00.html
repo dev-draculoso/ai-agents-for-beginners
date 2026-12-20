@@ -183,8 +183,25 @@ th{font-weight:600}
     </div>
   </section>
 
+
+  <section id="revisao" style="padding-top:0">
+    <div class="glass card">
+      <h2>O que aconteceu no seu setup</h2>
+      <p class="lead">Copiar e colar comandos não ensina nada. Esta é a explicação de cada coisa que você viu acontecer.</p>
+      <div class="tree">
+        <div><b>Ambiente virtual (venv)</b><span class="muted">Uma "despensa" separada de pacotes Python só para este curso, na pasta <code>venv</code>. Ao ativar, o terminal passa a usar o Python e o <code>pip</code> de dentro dela, e aparece <code>(venv)</code> no começo da linha. Sem ativar, o <code>pip install</code> misturaria os pacotes com os de outros projetos, e um projeto poderia quebrar o outro.</span></div>
+        <div><b>Kernel</b><span class="muted">O processo Python que roda o código de um notebook. Quando você executa uma célula, o Jupyter manda o código para o kernel, que roda e devolve o resultado. O kernel guarda as variáveis entre uma célula e outra. Por isso, depois de mudar o <code>.env</code>, você reinicia o kernel: ele lê a configuração só ao começar. E é preciso escolher como kernel o Python da venv, senão os pacotes instalados não aparecem.</span></div>
+        <div><b>Versões do modelo (GPU e CPU)</b><span class="muted">O mesmo modelo, o Qwen 7B, existe em versões para peças diferentes do computador. O Foundry Local viu sua placa NVIDIA e escolheu a versão para placa de vídeo (<code>-trtrtx-gpu</code>), que precisa de bibliotecas da NVIDIA (CUDA) que não estavam instaladas. Com <code>--cpu</code>, ele usou a versão para processador (<code>-generic-cpu</code>), que não precisa de nada extra. As duas são carregadas na memória RAM; a diferença é quem faz as contas.</span></div>
+        <div><b>Quem executou a ferramenta</b><span class="muted">O seu computador. O modelo só gera texto: ele <b>pediu</b> para chamar <code>get_destinations</code>, e o script Python executou a função. A prova é que o aviso "[ferramenta] ... foi chamada" apareceu no seu terminal, porque é um <code>print</code> de dentro da função.</span></div>
+        <div><b>Modelo</b><span class="muted">Um arquivo enorme de números (parâmetros) que aprendeu a prever a próxima palavra. O "7B" quer dizer 7 bilhões de parâmetros. Mais parâmetros dão mais capacidade, mas exigem mais memória e respondem mais devagar.</span></div>
+        <div><b>Foundry e Foundry Local</b><span class="muted">Microsoft Foundry é a plataforma na nuvem (Azure, paga) onde o modelo roda nos servidores da Microsoft. Foundry Local é um programa que roda o modelo no seu computador, de graça. O código do agente quase não muda: só o endereço para onde ele manda as perguntas.</span></div>
+        <div><b>Git</b><span class="muted">Guarda o histórico de versões de uma pasta de arquivos. O GitHub é o site onde essas pastas ficam. As branches são linhas paralelas do projeto: os materiais de estudo estão na branch <code>claude/sweet-euler-497b2l</code>. Para baixar as novidades, use <code>git pull</code>.</span></div>
+      </div>
+    </div>
+  </section>
+
   <nav class="nav" aria-label="Seções">
-    <a href="#leitura">Leitura</a><a href="#onde">Onde cada coisa roda</a><a href="#pecas">As cinco peças</a><a href="#auth">Autenticação</a><a href="#diag">Diagnóstico</a><a href="#sem-azure">Sem Azure</a><a href="#verificar">Verificação</a><a href="#resultado">Resultado</a>
+    <a href="#revisao">Seu setup explicado</a><a href="#leitura">Leitura</a><a href="#onde">Onde cada coisa roda</a><a href="#pecas">As cinco peças</a><a href="#auth">Autenticação</a><a href="#diag">Diagnóstico</a><a href="#sem-azure">Sem Azure</a><a href="#verificar">Verificação</a><a href="#resultado">Resultado</a>
   </nav>
 
 
