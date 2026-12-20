@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Módulo 00: configuração do curso</title>
-<meta name="claude:search" content="Página de estudo do Módulo 00 do curso AI Agents for Beginners: configuração do ambiente com Python, Microsoft Foundry, arquivo .env e az login. Traz diagramas de fluxo sobre onde cada parte roda e como funciona a autenticação, além de checkpoints interativos para validar o aprendizado. Visual branco, com vidro translúcido e luz pastel, no estilo de um aplicativo.">
+<meta name="claude:search" content="Página de estudo do Módulo 00 do curso AI Agents for Beginners: configuração do ambiente com Python, Microsoft Foundry, arquivo .env e az login. Traz diagramas de fluxo sobre onde cada parte roda e como funciona a autenticação, além da leitura completa da lição traduzida e de checkpoints interativos para validar o aprendizado. Visual branco, com vidro translúcido e luz pastel, no estilo de um aplicativo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -101,6 +101,25 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
 .tree{display:grid;gap:10px}
 .tree div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md)}
 .tree b{font-weight:600}
+.read{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.toc a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:var(--r-sm)}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);background:var(--s1)}
+.prose{max-width:72ch}
+.prose h3{margin-top:28px;font-size:20px}
+.prose h4{font:600 16px/1.3 var(--fs);margin:20px 0 6px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 12px}
+.prose li{margin-bottom:6px}
+.prose .cmd{margin:8px 0 14px}
+.note{padding:14px 16px;border-radius:var(--r-md);background:color-mix(in srgb,var(--palha) 40%,transparent);margin:12px 0}
+.tw{overflow-x:auto;margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+.path{padding:20px;border-radius:var(--r-lg);background:var(--s1);border:1px solid var(--line)}
+.path.rec{border-color:var(--brand)}
+@media (max-width:820px){.read{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;overflow-x:auto}.toc a{flex:none}}
 @media (max-width:820px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.tree div{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -151,9 +170,129 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
     </figure>
   </div>
 
+
+  <section id="preciso" style="padding-top:0">
+    <div class="glass card">
+      <h2>Preciso configurar alguma coisa?</h2>
+      <p class="lead">Sim: este módulo é a configuração do <b>seu computador</b> para rodar os notebooks do curso. Ninguém faz isso por você, porque envolve sua conta Azure e seu login. Mas você não precisa configurar nada para começar a estudar.</p>
+      <div class="paths">
+        <div class="path rec"><span class="pill ok">recomendado agora</span><h3 style="margin-top:12px">Só estudar</h3><p class="muted">Leia a lição, faça os checkpoints e a prova. Os desafios das avaliações rodam só com Python, sem Azure. Nada para instalar além do Python.</p></div>
+        <div class="path"><span class="pill wait">quando quiser rodar</span><h3 style="margin-top:12px">Rodar com Azure</h3><p class="muted">Assinatura Azure, projeto na Foundry com um modelo, Azure CLI, <code>.env</code> e <code>az login</code>. Chamadas ao modelo podem gerar custo.</p></div>
+        <div class="path"><span class="pill">sem nuvem</span><h3 style="margin-top:12px">Rodar local</h3><p class="muted">Foundry Local baixa um modelo e roda na sua máquina, sem conta Azure. É o caminho da lição 17; nem todos os notebooks funcionam assim.</p></div>
+      </div>
+    </div>
+  </section>
+
   <nav class="nav" aria-label="Seções">
-    <a href="#onde">Onde cada coisa roda</a><a href="#pecas">As cinco peças</a><a href="#auth">Autenticação</a><a href="#diag">Diagnóstico</a><a href="#sem-azure">Sem Azure</a><a href="#verificar">Verificação</a><a href="#resultado">Resultado</a>
+    <a href="#leitura">Leitura</a><a href="#onde">Onde cada coisa roda</a><a href="#pecas">As cinco peças</a><a href="#auth">Autenticação</a><a href="#diag">Diagnóstico</a><a href="#sem-azure">Sem Azure</a><a href="#verificar">Verificação</a><a href="#resultado">Resultado</a>
   </nav>
+
+
+  <section id="leitura">
+    <div class="glass card">
+      <h2>Leitura do módulo</h2>
+      <p class="muted">Tradução e adaptação de <code>00-course-setup/README.md</code>. Leia uma vez inteira; depois use os fluxos e checkpoints abaixo para fixar.</p>
+      <div class="read">
+        <nav class="toc" aria-label="Tópicos da leitura">
+          <a href="#l-intro">Introdução</a><a href="#l-clone">Clonar o repositório</a><a href="#l-rodar">Como o código roda</a><a href="#l-req">Requisitos</a><a href="#l-p1">Passo 1: projeto</a><a href="#l-p2">Passo 2: endpoint</a><a href="#l-p3">Passo 3: az login</a><a href="#l-p4">Passo 4: .env</a><a href="#l-p5">Passo 5: dependências</a><a href="#l-opc">Configurações opcionais</a><a href="#l-alt">Provedores alternativos</a><a href="#l-prob">Solução de problemas</a>
+        </nav>
+        <article class="prose">
+          <h3 id="l-intro" style="margin-top:0">Introdução</h3>
+          <p>Esta lição mostra como rodar os exemplos de código do curso. Se travar em algo, a comunidade do curso no Discord (<a href="https://aka.ms/ai-agents/discord">aka.ms/ai-agents/discord</a>) ajuda com setup e dúvidas.</p>
+
+          <h3 id="l-clone">Clonar ou fazer fork do repositório</h3>
+          <p>Faça um fork no GitHub para ter sua própria cópia, que você pode rodar, testar e modificar. <b>Você já baixou o curso, então pode pular esta parte</b>; ela importa só se quiser uma cópia menor.</p>
+          <p>O repositório completo pode passar de 3 GB com todo o histórico. Um <i>shallow clone</i> baixa só o último commit:</p>
+          <div class="cmd"><pre>git clone --depth 1 https://github.com/&lt;seu-usuario&gt;/ai-agents-for-beginners.git</pre><button class="sm cpy" data-t="git clone --depth 1 https://github.com/&lt;seu-usuario&gt;/ai-agents-for-beginners.git">Copiar</button></div>
+          <p>Um <i>sparse clone</i> baixa só as pastas que você escolher (Git 2.25+):</p>
+          <div class="cmd"><pre>git clone --depth 1 --filter=blob:none --sparse https://github.com/&lt;seu-usuario&gt;/ai-agents-for-beginners.git</pre><button class="sm cpy" data-t="git clone --depth 1 --filter=blob:none --sparse https://github.com/&lt;seu-usuario&gt;/ai-agents-for-beginners.git">Copiar</button></div>
+          <div class="cmd"><pre>cd ai-agents-for-beginners</pre><button class="sm cpy" data-t="cd ai-agents-for-beginners">Copiar</button></div>
+          <div class="cmd"><pre>git sparse-checkout set 00-course-setup 01-intro-to-ai-agents</pre><button class="sm cpy" data-t="git sparse-checkout set 00-course-setup 01-intro-to-ai-agents">Copiar</button></div>
+          <p>No <b>GitHub Codespaces</b> você roda tudo num ambiente na nuvem, sem baixar nada para o seu computador: crie um Codespace pela interface do GitHub e use os comandos acima no terminal dele.</p>
+
+          <h3 id="l-rodar">Como o código roda</h3>
+          <p>O curso é feito de notebooks Jupyter. Os notebooks <code>*-python-agent-framework.ipynb</code> usam o <b>Microsoft Agent Framework (MAF)</b>: o <code>FoundryChatClient</code> envia pedidos para a <b>Responses API do seu projeto na Foundry</b>. O agente e as ferramentas Python rodam no kernel; chamar <code>as_agent()</code> não publica um agente hospedado. Outros notebooks (os que chamam Azure OpenAI direto e os de modelo local) têm pré-requisitos próprios.</p>
+
+          <h3 id="l-req">Requisitos</h3>
+          <ul>
+            <li><b>Python 3.12 ou superior</b>, de preferência num ambiente virtual criado com essa versão.</li>
+            <li><b>.NET 10+</b>, apenas para os exemplos em .NET (confira com <code>dotnet --list-sdks</code>).</li>
+            <li><b>Azure CLI</b>, para autenticação (<a href="https://aka.ms/installazurecli">aka.ms/installazurecli</a>).</li>
+            <li><b>Assinatura Azure</b>, para acessar a Microsoft Foundry.</li>
+            <li><b>Projeto na Microsoft Foundry</b> com um modelo implantado (ex.: <code>gpt-5-mini</code>).</li>
+          </ul>
+          <p>Crie e ative o ambiente virtual:</p>
+          <div class="cmd"><pre>python -m venv venv</pre><button class="sm cpy" data-t="python -m venv venv">Copiar</button></div>
+          <div class="cmd"><pre>source venv/bin/activate</pre><button class="sm cpy" data-t="source venv/bin/activate">Copiar</button></div>
+          <p>No Windows (Prompt de Comando), a ativação é <code>venv\Scripts\activate</code>. No VS Code, confira se o Python selecionado é o da venv.</p>
+
+          <h3 id="l-p1">Passo 1: criar um projeto na Microsoft Foundry</h3>
+          <p>Se você já tem acesso a um projeto, pule para o passo 2. Senão, crie um na experiência atual da Foundry (não é preciso criar um <i>hub</i>):</p>
+          <ol>
+            <li>Acesse <a href="https://ai.azure.com">ai.azure.com</a> e entre com sua conta Azure.</li>
+            <li>Clique em <b>Create project</b> e siga as etapas.</li>
+            <li>No projeto, vá em <b>Build → Models</b>, escolha um modelo compatível e implante (deploy).</li>
+          </ol>
+
+          <h3 id="l-p2">Passo 2: pegar o endpoint do projeto e o nome da implantação</h3>
+          <ul>
+            <li><b>Endpoint do projeto:</b> página <b>Overview</b> do projeto.</li>
+            <li><b>Nome da implantação do modelo:</b> <b>Build → Models</b>, no modelo implantado.</li>
+          </ul>
+
+          <h3 id="l-p3">Passo 3: entrar no Azure com az login</h3>
+          <p>Rode o <code>az login</code> <b>na máquina ou no Codespace onde o kernel Jupyter roda</b> e escolha a assinatura do projeto.</p>
+          <p>Uma <b>conta Microsoft pessoal</b> (como @outlook.com ou @hotmail.com) com assinatura gratuita ou pré-paga funciona. Você não precisa de conta corporativa nem de um tenant novo: sua assinatura já pertence a um tenant do Microsoft Entra, geralmente chamado <i>Default Directory</i>. Copie o Tenant ID em <b>Microsoft Entra ID → Overview</b> e rode:</p>
+          <div class="cmd"><pre>az login --tenant "&lt;tenant-id&gt;"</pre><button class="sm cpy" data-t="az login --tenant &quot;&lt;tenant-id&gt;&quot;">Copiar</button></div>
+          <div class="cmd"><pre>az account set --subscription "&lt;subscription-id&gt;"</pre><button class="sm cpy" data-t="az account set --subscription &quot;&lt;subscription-id&gt;&quot;">Copiar</button></div>
+          <p class="note"><b>Por que az login?</b> Os notebooks usam <code>AzureCliCredential</code>, então usam a identidade que você escolheu no CLI, e não outra conta guardada pelo editor. Não precisa de API key do modelo. Só se o CLI pedir login de novo para a audiência da Foundry, use <code>--scope https://ai.azure.com/.default</code>.</p>
+          <h4>Dar acesso ao projeto</h4>
+          <p>Para rodar os notebooks, sua identidade precisa do papel <b>Foundry User</b> (antes chamado Azure AI User) no projeto. Ter permissão para ver o recurso no portal não basta. Quem tem permissão para atribuir papéis (por exemplo, um Owner) roda o comando abaixo usando o <b>object ID do seu usuário</b> (obtido com <code>az ad signed-in-user show --query id -o tsv</code>), nunca seu e-mail ou tenant ID, e o <b>resource ID</b> completo do projeto, que não é o endpoint HTTPS:</p>
+          <div class="cmd"><pre>az role assignment create --assignee-object-id "&lt;object-id&gt;" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "&lt;project-resource-id&gt;" --output none</pre><button class="sm cpy" data-t="az role assignment create --assignee-object-id &quot;&lt;object-id&gt;&quot; --assignee-principal-type User --role &quot;53ca6127-db72-4b80-b1b0-d745d6d5456d&quot; --scope &quot;&lt;project-resource-id&gt;&quot; --output none">Copiar</button></div>
+          <p>A atribuição pode levar alguns minutos para valer.</p>
+
+          <h3 id="l-p4">Passo 4: criar o arquivo .env</h3>
+          <div class="cmd"><pre>cp .env.example .env</pre><button class="sm cpy" data-t="cp .env.example .env">Copiar</button></div>
+          <p>No PowerShell: <code>Copy-Item .env.example .env</code>. Depois preencha:</p>
+          <div class="tw"><table class="stack"><thead><tr><th>Variável</th><th>Onde encontrar</th></tr></thead><tbody>
+            <tr><td><code>AZURE_AI_PROJECT_ENDPOINT</code></td><td>Portal da Foundry → seu projeto → Overview</td></tr>
+            <tr><td><code>AZURE_AI_MODEL_DEPLOYMENT_NAME</code></td><td>Build → Models → nome da implantação</td></tr>
+            <tr><td><code>AZURE_TENANT_ID</code> (opcional)</td><td>Tenant ID do passo 3, para fixar o diretório do projeto</td></tr>
+          </tbody></table></div>
+          <p>O endpoint tem o formato <code>https://&lt;conta&gt;.services.ai.azure.com/api/projects/&lt;projeto&gt;</code>. Para a maioria das lições, isso basta.</p>
+
+          <h3 id="l-p5">Passo 5: instalar as dependências Python</h3>
+          <div class="cmd"><pre>pip install -r requirements.txt</pre><button class="sm cpy" data-t="pip install -r requirements.txt">Copiar</button></div>
+          <p>Rode dentro da venv e selecione essa venv como kernel do notebook. Depois, siga a <a href="#verificar">verificação do setup</a> mais abaixo.</p>
+
+          <h3 id="l-opc">Configurações opcionais</h3>
+          <h4>Foundry IQ / Azure AI Search (lições 5 e 16)</h4>
+          <p>As lições 5 e 16 usam uma base de conhecimento <b>em memória</b> por padrão; a 5 nunca acessa o Search. A 16 só usa um índice existente quando <code>AZURE_SEARCH_SERVICE_ENDPOINT</code> e <code>AZURE_SEARCH_API_KEY</code> estão definidos, e como só consulta, use uma <b>query key</b>, nunca a chave de administrador.</p>
+          <h4>Notebooks que chamam Azure OpenAI direto (lições 2 e 6)</h4>
+          <p>Use <code>AZURE_OPENAI_ENDPOINT</code>, <code>AZURE_OPENAI_DEPLOYMENT</code> e, só se usar chave em vez do <code>az login</code>, <code>AZURE_OPENAI_API_KEY</code>. Não são necessárias para os notebooks do Agent Framework.</p>
+          <h4>Grounding com Bing (lição 8)</h4>
+          <p>Exige um recurso Bing pago conectado ao projeto por um administrador, e a variável <code>BING_CONNECTION_ID</code>.</p>
+
+          <h3 id="l-alt">Provedores alternativos</h3>
+          <p><b>MiniMax</b> e <b>Novita AI</b> oferecem APIs compatíveis com OpenAI, usadas com o <code>OpenAIChatClient</code> do MAF e uma chave própria (<code>MINIMAX_API_KEY</code>, <code>NOVITA_API_KEY</code>). Os exemplos detectam MiniMax automaticamente; para Novita, passe os valores ao criar o cliente.</p>
+          <p><b>Foundry Local</b> roda o modelo inteiro na sua máquina, sem nuvem. Instale (<code>winget install Microsoft.FoundryLocal</code> no Windows, <code>brew install foundrylocal</code> no macOS) e rode um modelo:</p>
+          <div class="cmd"><pre>foundry model run phi-4-mini</pre><button class="sm cpy" data-t="foundry model run phi-4-mini">Copiar</button></div>
+          <p>Ele oferece só a API de Chat Completions, sem todos os recursos da Responses API. Serve para desenvolvimento local e cenários offline; a lição 17 mostra o código completo.</p>
+
+          <h3 id="l-prob">Solução de problemas</h3>
+          <p>Os casos de autenticação, 401 e 403 estão no <a href="#diag">diagnóstico</a>. Outros que a lição cobre:</p>
+          <ul>
+            <li><b>Funciona no terminal, mas não no notebook:</b> no VS Code, use <b>Select Kernel</b> e escolha a venv. <code>import sys; print(sys.executable)</code> mostra qual Python o notebook usa.</li>
+            <li><b>Outro exemplo usa <code>DefaultAzureCredential</code>:</b> essa cadeia pode escolher outra identidade antes do CLI. Confira qual identidade tem o papel no projeto.</li>
+            <li><b>Janela de login falha no Windows:</b> rode <code>az config set core.enable_broker_on_windows=false</code> e faça login de novo.</li>
+            <li><b>Sem navegador (Codespaces, SSH):</b> use <code>az login --tenant "&lt;tenant-id&gt;" --use-device-code</code> no terminal remoto.</li>
+            <li><b>Erro de certificado SSL no macOS:</b> rode o script <i>Install Certificates</i> da sua versão do Python, ou instale <code>truststore</code> e chame <code>truststore.inject_into_ssl()</code> no início do notebook.</li>
+          </ul>
+          <p class="note">Ao pedir ajuda, nunca compartilhe tokens nem a saída completa do <code>az account show</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="onde">
     <div class="glass card">
@@ -324,7 +463,7 @@ $('cp1go').addEventListener('click',()=>{const wrong=c1.filter((r,i)=>a1[i]!==r[
 // Peças
 const pieces=[['Python 3.12+ e venv','Com que Python e em qual ambiente isolado?','python3 -m venv venv'],['requirements.txt','Quais bibliotecas o código importa?','pip install -r requirements.txt'],['Projeto Foundry + modelo','Onde o modelo roda?','Portal: Build → Models → implantar'],['.env','Qual projeto e qual modelo usar?','cp .env.example .env'],['az login','Quem é você?','az login --tenant "<tenant-id>"']];
 $('pieces').innerHTML=pieces.map(p=>`<div class="glass piece"><span class="k">responde: ${p[1]}</span><h3>${p[0]}</h3><div class="cmd"><pre>${p[2].replace(/</g,'&lt;')}</pre><button class="sm cpy" data-t="${p[2].replace(/"/g,'&quot;')}">Copiar</button></div></div>`).join('');
-$('pieces').addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)return;navigator.clipboard?.writeText(b.dataset.t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione o texto'}).catch(()=>{})});
+document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)return;navigator.clipboard?.writeText(b.dataset.t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione o texto'}).catch(()=>{})});
 
 // Checkpoint 2
 const c2=['Criar a venv (python3 -m venv venv)','Ativar a venv','Instalar o requirements.txt','Selecionar a venv como kernel do notebook','Rodar o notebook a partir da 1ª célula'];
